@@ -1,0 +1,26 @@
+# Pakketupdates met wachttijd (Pascal 7-12-2026).
+#
+# Waarom: een gekaapte versie van een npm-pakket (zoals de Shai-Hulud-worm in 2025) draait bij het installeren en
+# kan sleutels stelen. Zo'n versie wordt meestal binnen een paar dagen ontdekt en verwijderd. Daarom stelt
+# Dependabot een nieuwe versie pas voor als die minstens 7 dagen oud is (cooldown), één keer per week, alles in één
+# pull request. Niets gaat vanzelf naar de hoofdtak: iemand keurt het voorstel goed, na een groene build.
+# Beveiligingsupdates (bekende lekken) vallen hier buiten en komen meteen, als Dependabot-beveiligingsupdates in de
+# repo-instellingen aanstaan.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Amsterdam"
+    cooldown:
+      default-days: 7
+    groups:
+      pakketten:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "Pakketten"
